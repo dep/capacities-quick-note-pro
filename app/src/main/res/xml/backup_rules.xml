@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
+    <exclude domain="sharedpref" path="capacities_preferences.xml" />
     <exclude domain="sharedpref" path="capacities_secure_prefs.xml" />
     <exclude domain="sharedpref" path="capacities_secure_prefs_fallback.xml" />
+    <exclude domain="file" path="note_outbox.json" />
+    <exclude domain="file" path="note_outbox.json.bak" />
 </full-backup-content>

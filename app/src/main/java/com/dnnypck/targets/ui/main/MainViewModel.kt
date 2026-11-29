@@ -21,7 +21,6 @@ data class MainScreenState(
     val isError: Boolean = false,
     val hasCredentials: Boolean = false,
     val needsOAuthMigration: Boolean = false,
-    val isDemoMode: Boolean = false,
     val availableSpaces: List<Space> = emptyList(),
     val selectedSpaceId: String? = null,
     val unresolvedCount: Int = 0,
@@ -48,28 +47,9 @@ class MainViewModel(
         _state.update {
             it.copy(
                 hasCredentials = preferencesManager.hasRequiredSettings(),
-                needsOAuthMigration = preferencesManager.needsOAuthMigration(),
-                isDemoMode = preferencesManager.isDemoMode()
+                needsOAuthMigration = preferencesManager.needsOAuthMigration()
             )
         }
-    }
-
-    fun disableDemoMode() {
-        preferencesManager.setDemoMode(false)
-        preferencesManager.removeSpace("demo-space")
-        _state.update { it.copy(isDemoMode = false) }
-        loadSpaces()
-        checkCredentials()
-    }
-
-    fun enableDemoMode() {
-        preferencesManager.setDemoMode(true)
-        if (preferencesManager.getSpaces().none { it.id == "demo-space" }) {
-            preferencesManager.addSpace(Space(id = "demo-space", nickname = "Demo Space"))
-            preferencesManager.saveSelectedSpaceId("demo-space")
-        }
-        _state.update { it.copy(isDemoMode = true) }
-        loadSpaces()
     }
 
     private fun loadSpaces() {
@@ -141,23 +121,6 @@ class MainViewModel(
         val selectedSpaceId = _state.value.selectedSpaceId
         if (selectedSpaceId == null) {
             _state.update { it.copy(message = "Please select a space", isError = true) }
-            return
-        }
-
-        if (_state.value.isDemoMode) {
-            viewModelScope.launch {
-                _state.update { it.copy(isSending = true, message = null, isError = false) }
-                persistDraft(content, selectedSpaceId)
-                kotlinx.coroutines.delay(800)
-                _state.update {
-                    it.copy(
-                        isSending = false,
-                        message = "Demo: note sent successfully (not saved to Capacities). A local copy stays in Saved notes only if you keep the draft.",
-                        isError = false,
-                        content = content
-                    )
-                }
-            }
             return
         }
 

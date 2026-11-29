@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
 
         val preferencesManager = PreferencesManager(applicationContext)
         preferencesManager.migrateFromLegacySpaceId()
+        preferencesManager.migrateAwayFromDemoMode()
         val repository = CapacitiesRepository(preferencesManager.tokenStore)
         val oauthCoordinator = OAuthCoordinator(preferencesManager)
         val outbox = SharedNoteRuntime.outbox(applicationContext.filesDir)

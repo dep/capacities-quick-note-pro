@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -178,8 +177,8 @@ fun MainScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                 }
 
-                if (state.hasCredentials || state.isDemoMode) {
-                if (state.needsOAuthMigration && !state.isDemoMode) {
+                if (state.hasCredentials) {
+                if (state.needsOAuthMigration) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
@@ -200,37 +199,6 @@ fun MainScreen(
                             )
                             TextButton(onClick = onNavigateToSettings) {
                                 Text("Open Settings")
-                            }
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(12.dp))
-                }
-
-                if (state.isDemoMode) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer
-                        )
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "Demo Mode — notes are not saved",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onTertiaryContainer
-                            )
-                            TextButton(onClick = { viewModel.disableDemoMode() }) {
-                                Text(
-                                    text = "Exit",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onTertiaryContainer
-                                )
                             }
                         }
                     }
@@ -297,7 +265,6 @@ fun MainScreen(
                 }
                 } else {
                     WelcomeCard(
-                        onDemoMode = { viewModel.enableDemoMode() },
                         onGoToSettings = onNavigateToSettings,
                         needsOAuthMigration = state.needsOAuthMigration,
                         modifier = Modifier.fillMaxSize()
@@ -309,7 +276,6 @@ fun MainScreen(
 
 @Composable
 fun WelcomeCard(
-    onDemoMode: () -> Unit,
     onGoToSettings: () -> Unit,
     needsOAuthMigration: Boolean = false,
     modifier: Modifier = Modifier
@@ -350,7 +316,7 @@ fun WelcomeCard(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Don't have Capacities yet? No problem — you can explore this app right now in demo mode.",
+                    text = "Sign in with Capacities in Settings to send notes to a space.",
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -361,24 +327,6 @@ fun WelcomeCard(
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
-            onClick = onDemoMode,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Explore in Demo Mode")
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Try all the features without connecting to Capacities. Notes won't be saved.",
-            style = MaterialTheme.typography.bodySmall,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        OutlinedButton(
             onClick = onGoToSettings,
             modifier = Modifier.fillMaxWidth()
         ) {

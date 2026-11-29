@@ -23,6 +23,7 @@ data class SettingsScreenState(
     val oauthConfigured: Boolean = OAuthConfig.isConfigured,
     val needsOAuthMigration: Boolean = false,
     val redirectUri: String = OAuthConfig.redirectUri,
+    val pendingSignIn: Boolean = false,
     val message: String? = null
 )
 
@@ -44,7 +45,8 @@ class SettingsViewModel(
                 spaces = preferencesManager.getSpaces(),
                 oauthConfigured = OAuthConfig.isConfigured,
                 needsOAuthMigration = preferencesManager.needsOAuthMigration(),
-                redirectUri = OAuthConfig.redirectUri
+                redirectUri = OAuthConfig.redirectUri,
+                pendingSignIn = preferencesManager.tokenStore.getPendingSession() != null
             )
         }
     }
@@ -61,6 +63,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isBusy = true) }
             val result = oauthCoordinator.startAuthorization(context)
+            loadSettings()
             _state.update {
                 it.copy(
                     isBusy = false,
