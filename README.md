@@ -224,7 +224,8 @@ Access tokens expire after one hour. The app refreshes them with `offline_access
 
 ## Privacy & Security
 
-- OAuth tokens are stored on-device with EncryptedSharedPreferences (Android Keystore). Auto-backup excludes that file.
+- OAuth tokens are stored on-device with EncryptedSharedPreferences (Android Keystore).
+- Android Auto Backup is disabled. Uninstalling or clearing app storage will not restore old demo/sign-in state from Google backup.
 - Manual Backup/Restore saves spaces and nicknames only. It never writes OAuth tokens, API keys, or note bodies. After restore on a new device, connect to Capacities again. Exporting a backup does not sign you out.
 - Note drafts and send history live in app-private storage (`note_outbox.json`). They are not a cloud backup.
 - All communication with Capacities uses HTTPS.
@@ -251,6 +252,14 @@ Access tokens expire after one hour. The app refreshes them with `offline_access
 - Manual backups do not include Capacities sign-in. Open Settings and tap **Connect to Capacities** for each space.
 - Exporting a backup does not sign you out of this device.
 
+### Sign-in asks for an email code, then resets
+
+- Stay on the Capacities tab. Switch to Mail, copy the code, then return to the **same** Capacities tab — do not tap Connect again until that sign-in finishes.
+
+### Uninstalling didn't reset the app
+
+- Older builds allowed Android Auto Backup to restore settings (including demo mode). This build turns that off. After updating, clear the app's storage once if an old backup comes back.
+
 ### Share Target Not Appearing
 
 - Ensure the app is installed properly
@@ -259,6 +268,8 @@ Access tokens expire after one hour. The app refreshes them with `offline_access
 
 ## Version History
 
+- **v2.1.1** (Build 13) - Remove demo mode; keep Capacities sign-in tab when checking email; disable Auto Backup restore
+- **v2.1.0** (Build 12) - Capacities API v1 + OAuth (PKCE) and local saved-notes recovery
 - **v1.4.0** (Build 11) - Local saved notes / send recovery
 - **v1.3.0** (Build 10) - Capacities API v1 + OAuth (PKCE)
 - **v1.0.3** (Build 4) - Earlier public release

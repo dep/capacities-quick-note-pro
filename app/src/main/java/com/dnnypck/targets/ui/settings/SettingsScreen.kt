@@ -213,6 +213,30 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
+            if (state.pendingSignIn) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    )
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "Sign-in is still in progress",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "If Capacities emailed a login code, go back to the Capacities tab (don't start over) and enter it there. Starting Connect again will begin a new sign-in.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
             Button(
                 onClick = { viewModel.connect(context) },
                 enabled = !state.isBusy,

@@ -6,6 +6,7 @@ import com.dnnypck.capacitiesquicknotepro.data.oauth.SecurePreferences
 import com.dnnypck.capacitiesquicknotepro.data.oauth.TokenStore
 import com.dnnypck.targets.data.model.BackupData
 import com.dnnypck.targets.data.model.BackupSupport
+import com.dnnypck.targets.data.model.DemoMigration
 import com.dnnypck.targets.data.model.Space
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -171,12 +172,24 @@ class PreferencesManager(context: Context) {
         }
     }
 
-    fun isDemoMode(): Boolean {
-        return prefs.getBoolean(KEY_DEMO_MODE, false)
-    }
-
-    fun setDemoMode(enabled: Boolean) {
-        prefs.edit().putBoolean(KEY_DEMO_MODE, enabled).apply()
+    /**
+     * Demo mode is removed. Clear the leftover flag and synthetic space so a
+     * restored backup cannot keep treating a real Capacities space as demo.
+     */
+    fun migrateAwayFromDemoMode() {
+        val result = DemoMigration.apply(
+            spaces = getSpaces(),
+            selectedSpaceId = getSelectedSpaceId(),
+            demoMode = prefs.getBoolean(KEY_DEMO_MODE, false)
+        )
+        if (!result.clearedDemo) return
+        saveSpaces(result.spaces)
+        if (result.selectedSpaceId != null) {
+            saveSelectedSpaceId(result.selectedSpaceId)
+        } else {
+            clearSelectedSpaceId()
+        }
+        prefs.edit().remove(KEY_DEMO_MODE).commit()
     }
 
     fun incrementSuccessfulSaves(): Int {

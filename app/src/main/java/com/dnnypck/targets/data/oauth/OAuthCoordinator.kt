@@ -126,17 +126,12 @@ class OAuthCoordinator(
         val customTabs = CustomTabsIntent.Builder()
             .setShowTitle(true)
             .build()
-        customTabs.intent.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-        if (context !is android.app.Activity) {
-            customTabs.intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
+        customTabs.intent.addFlags(OAuthBrowser.launchFlags(fromActivity = context is android.app.Activity))
         try {
             customTabs.launchUrl(context, uri)
         } catch (_: ActivityNotFoundException) {
             val fallback = Intent(Intent.ACTION_VIEW, uri)
-            if (context !is android.app.Activity) {
-                fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+            fallback.addFlags(OAuthBrowser.launchFlags(fromActivity = context is android.app.Activity))
             context.startActivity(fallback)
         }
     }

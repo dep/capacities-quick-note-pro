@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
+        <exclude domain="sharedpref" path="capacities_preferences.xml" />
         <exclude domain="sharedpref" path="capacities_secure_prefs.xml" />
         <exclude domain="sharedpref" path="capacities_secure_prefs_fallback.xml" />
+        <exclude domain="file" path="note_outbox.json" />
+        <exclude domain="file" path="note_outbox.json.bak" />
     </cloud-backup>
     <device-transfer>
+        <exclude domain="sharedpref" path="capacities_preferences.xml" />
         <exclude domain="sharedpref" path="capacities_secure_prefs.xml" />
         <exclude domain="sharedpref" path="capacities_secure_prefs_fallback.xml" />
+        <exclude domain="file" path="note_outbox.json" />
+        <exclude domain="file" path="note_outbox.json.bak" />
     </device-transfer>
 </data-extraction-rules>
